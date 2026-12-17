@@ -1,0 +1,22 @@
+name: VoidLure
+version: '${version}'
+main: top.miragedge.voidlure.VoidLurePlugin
+api-version: '1.21'
+description: VoidLure v2 — EMF native DF enhancement layer
+author: FCelestial
+website: https://github.com/miragedge/VoidLure
+
+depend: [EvenMoreFish]
+softdepend: [mcMMO, Folia, FwindEmiCore]
+
+commands:
+  voidlure:
+    description: VoidLure 主命令
+    usage: /voidlure reload
+    permission: voidlure.admin
+    aliases: [vl]
+
+permissions:
+  voidlure.admin:
+    description: 允许重载 VoidLure 配置
+    default: op

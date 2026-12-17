@@ -6,3 +6,15 @@ description: Experimental plugin that allows void and lava fishing
 author: Oheers
 website: https://github.com/EvenMoreFish/DimensionFishing
 folia-supported: true
+
+commands:
+  dimensionfishing:
+    description: DimensionFishing 主命令
+    usage: /dimensionfishing reload
+    permission: dimensionfishing.admin
+    aliases: [df]
+
+permissions:
+  dimensionfishing.admin:
+    description: 允许重载 DimensionFishing 配置
+    default: op

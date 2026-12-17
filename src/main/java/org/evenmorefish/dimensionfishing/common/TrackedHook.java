@@ -155,17 +155,22 @@ public class TrackedHook {
 
     public void reel() {
         this.shouldCustomTick = false;
-        this.invalidate();
         if (catchState != CatchState.CATCH) {
+            this.invalidate();
             return;
         }
         if (checkMcMMOOverfishing()) {
+            this.invalidate();
             return;
         }
         if (!fishingState.callEvent(this)) {
             fishingState.playSwallowSound(player);
-            invalidate();
         }
+        // 修复 B1 根因：invalidate() 必须在 callEvent() 之后。
+        // 之前在 callEvent() 之前调用，导致桥接器构造 PlayerFishEvent 时
+        // 传入的 fishHook 已被销毁，EMF 读取 event.getHook().getLocation()
+        // 得到 (0,0,0)，无法匹配生物群系，静默放弃鱼获。
+        this.invalidate();
     }
 
     private boolean isHookedToNormalEntity() {

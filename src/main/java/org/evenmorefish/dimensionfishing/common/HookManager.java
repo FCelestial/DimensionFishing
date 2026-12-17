@@ -9,6 +9,8 @@ import org.evenmorefish.dimensionfishing.util.Keys;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 
+import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
@@ -24,6 +26,21 @@ public class HookManager {
 
     public static @NonNull HookManager getInstance() {
         return instance;
+    }
+
+    /**
+     * 获取所有正在被追踪的鱼钩（只读视图）。
+     * <p>
+     * 用于加载器在 Folia 兼容的调度循环中更新钩子位置缓存，
+     * 以便在鱼钩销毁后（TrackedHook.reel() 调用 invalidate() 在 callEvent() 之前），
+     * 桥接器仍能获取正确的钓鱼位置（修复 B1/B2）。
+     * <p>
+     * 返回不可修改视图，调用方不应尝试修改。
+     *
+     * @return 追踪钩子的不可修改视图
+     */
+    public Collection<TrackedHook> getActiveHooks() {
+        return Collections.unmodifiableCollection(trackedHooks.values());
     }
 
     public void load() {

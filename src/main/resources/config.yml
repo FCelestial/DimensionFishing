@@ -2,7 +2,7 @@
 # See the EvenMoreFish Wiki for detailed explanations: https://evenmorefish.github.io/EvenMoreFish/docs/addons/dimensionfishing/setup
 
 # The plugin's reload message. This is the only message in the plugin.
-reload-message: "<gradient:#E6F9FF:#8FD9FB>[DimensionFishing] <white>Successfully reloaded the plugin."
+reload-message: "<gradient:#E6F9FF:#8FD9FB>[维度钓鱼] <white>成功重载了插件！"
 
 # Configuration for lava fishing.
 lava:
@@ -11,7 +11,8 @@ lava:
 
   # Which worlds is lava fishing enabled in?
   # If this is empty, it will default to any world with the nether environment.
-  allowed-worlds: []
+  allowed-worlds:
+    - world_the_nether
 
   # Which sound should play when the hook is swallowed by lava?
   # The hook is swallowed if the fish is not caught in time.
@@ -32,18 +33,41 @@ void:
 
   # Which worlds is void fishing enabled in?
   # If this is empty, it will default to any world with the end environment.
-  allowed-worlds: []
+  # 指定末地世界名（请根据服务器实际世界名调整）
+  allowed-worlds:
+    - world_the_end
 
   # Which sound should play when the hook is swallowed by the void?
   # The hook is swallowed if the fish is not caught in time.
   swallow-sound: ENTITY_ENDERMAN_TELEPORT,0.25,0.1
 
   # Which sound should play when the hook is bitten by a fish?
-  bite-sound: ENTITY_FOX_BITE,0.25,0.1
+  # 紫水晶簇破裂音效，配合末地虚空主题
+  bite-sound: BLOCK_AMETHYST_CLUSTER_BREAK,4.0,0.1
 
   # Which particles should show while the fish is being lured?
   # See [wiki doesn't exist yet] for a full explanation of this config.
+  # 注意：ParticleFactory 仅支持 particle/amount/color/color-transition/extra/data 字段
+  #       不支持 offset/speed（speed 用 extra 代替）
   lure-particles:
-    - particle: DUST
-      amount: 3
-      color: "#FF55FF"
+    - particle: REVERSE_PORTAL
+      amount: 1
+      extra: 0.0
+    - particle: FALLING_CHERRY_LEAVES
+      amount: 2
+      extra: 0.0
+
+# 鱼竿 CMD 配置（维度钓鱼可用鱼竿的 CustomModelData 列表）
+# 加载器从这些列表读取 CMD，判断鱼竿是否能触发维度钓鱼 tick
+# 修复 P8：原先硬编码在 DimensionFishingLoader 中，现改为可配置
+rod:
+  # 岩浆钓鱼可用的鱼竿 CMD
+  # 204 = 裂骨钓鱼竿，205 = 魔法钓鱼竿
+  lava-cmds:
+    - 204
+    - 205
+  # 虚空钓鱼可用的鱼竿 CMD
+  # 203 = 星辉钓鱼竿，205 = 魔法钓鱼竿
+  void-cmds:
+    - 203
+    - 205

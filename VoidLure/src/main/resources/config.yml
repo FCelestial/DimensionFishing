@@ -1,0 +1,208 @@
+# VoidLure v2 配置文件
+# EMF 原生 DF 增强层 —— 处理 EMF 原生 DF 不覆盖的补充功能
+
+debug: false
+
+# 虚空鱼名列表（用于判断钓获的是否为虚空鱼）
+# 与 EMF rarities 配置中的鱼名一致
+# 注意：匹配时使用大小写不敏感比较
+void-fish-names:
+  - Bubblefish
+  - Fleshy_Piranha
+  - Frost_Minnow
+  - Goosh
+  - Overgrown_Cod
+  - Potassifish
+  - Void_Ray
+  - Crystal_Heartfish
+  - Ender_Koi
+  - Amethyst_Budfish
+  - Crimson_Tigerfish
+  - Flarefin_Koi
+  - Prismite
+  - Shadowfish
+
+# 岩浆鱼名列表（用于判断钓获的是否为岩浆鱼）
+lava-fish-names:
+  - Emberfish
+  - Flamefish
+
+# 特殊掉落系统（仅虚空钓鱼）
+special-drops:
+  enabled: true
+  void:
+    # 虚空钓竿 (3% base, 每级 luck +0.5%)
+    fisher-of-voids:
+      enabled: true
+      base-chance: 3.0
+      luck-bonus: 0.5
+    # 收藏品河豚 (1% base, 每级 luck +0.2%)
+    pufferfish:
+      enabled: true
+      base-chance: 1.0
+      luck-bonus: 0.2
+
+# 群系特产物品系统
+# 对应数据包中 void_fishing/drops/ 下各群系的特产掉落
+# 注意：config 路径必须与 Bukkit Biome.getKey() 返回的格式匹配
+# stellarity 命名空间群系返回 "stellarity:xxx"，原版返回 "minecraft:xxx"
+biome-loot:
+  enabled: true
+  biomes:
+    # 紫水晶森林
+    stellarity:amethyst_forest:
+      amethyst_shard: {item: AMETHYST_SHARD, min: 2, max: 4, weight: 5}
+      quartz: {item: QUARTZ, min: 3, max: 6, weight: 5}
+      amethyst_block: {item: AMETHYST_BLOCK, min: 2, max: 3, weight: 3}
+      budding_amethyst: {item: BUDDING_AMETHYST, min: 1, max: 1, weight: 1}
+    # 水晶崖
+    stellarity:crystal_crags:
+      amethyst_shard: {item: AMETHYST_SHARD, min: 2, max: 4, weight: 5}
+      quartz: {item: QUARTZ, min: 3, max: 6, weight: 5}
+      amethyst_block: {item: AMETHYST_BLOCK, min: 2, max: 3, weight: 3}
+      budding_amethyst: {item: BUDDING_AMETHYST, min: 1, max: 1, weight: 1}
+    # 无尽沙丘
+    stellarity:endless_dunes:
+      cactus: {item: CACTUS, min: 2, max: 3, weight: 5}
+      sand: {item: SAND, min: 2, max: 3, weight: 3}
+      dead_bush: {item: DEAD_BUSH, min: 1, max: 1, weight: 2}
+    # 烈焰丘陵
+    stellarity:fiery_hills:
+      blaze_rod: {item: BLAZE_ROD, min: 1, max: 2, weight: 3}
+      magma_block: {item: MAGMA_BLOCK, min: 2, max: 4, weight: 6}
+      glowstone_dust: {item: GLOWSTONE_DUST, min: 3, max: 7, weight: 7}
+      ghast_tear: {item: GHAST_TEAR, min: 1, max: 1, weight: 1}
+    # 血肉冻原
+    stellarity:flesh_tundra:
+      rotten_flesh: {item: ROTTEN_FLESH, min: 3, max: 6, weight: 16}
+      nether_wart_block: {item: NETHER_WART_BLOCK, min: 2, max: 3, weight: 12}
+      gunpowder: {item: GUNPOWDER, min: 1, max: 5, weight: 12}
+      bone: {item: BONE, min: 1, max: 4, weight: 14}
+    # 寒冰尖刺
+    stellarity:frozen_spikes:
+      ice: {item: ICE, min: 2, max: 4, weight: 1}
+      packed_ice: {item: PACKED_ICE, min: 2, max: 4, weight: 1}
+      blue_ice: {item: BLUE_ICE, min: 2, max: 3, weight: 1}
+      snow_block: {item: SNOW_BLOCK, min: 2, max: 4, weight: 1}
+      snowball: {item: SNOWBALL, min: 3, max: 8, weight: 1}
+    # 原版末地群系（Stellarity 未替换的原版群系）
+    minecraft:end_midlands:
+      chorus_flower: {item: CHORUS_FLOWER, min: 1, max: 2, weight: 3}
+      ender_eye: {item: ENDER_EYE, min: 1, max: 2, weight: 2}
+      chorus_plant: {item: CHORUS_PLANT, min: 3, max: 8, weight: 4}
+    minecraft:end_highlands:
+      chorus_flower: {item: CHORUS_FLOWER, min: 1, max: 2, weight: 3}
+      ender_eye: {item: ENDER_EYE, min: 1, max: 2, weight: 2}
+      chorus_plant: {item: CHORUS_PLANT, min: 3, max: 8, weight: 4}
+    minecraft:small_end_islands:
+      chorus_flower: {item: CHORUS_FLOWER, min: 1, max: 2, weight: 3}
+      ender_eye: {item: ENDER_EYE, min: 1, max: 2, weight: 2}
+      chorus_plant: {item: CHORUS_PLANT, min: 3, max: 8, weight: 4}
+    minecraft:end_barrens:
+      chorus_flower: {item: CHORUS_FLOWER, min: 1, max: 2, weight: 3}
+      ender_eye: {item: ENDER_EYE, min: 1, max: 2, weight: 2}
+      chorus_plant: {item: CHORUS_PLANT, min: 3, max: 8, weight: 4}
+    # 海晶森林
+    stellarity:prismarine_forest:
+      prismarine: {item: PRISMARINE, min: 3, max: 5, weight: 6}
+      prismarine_crystals: {item: PRISMARINE_CRYSTALS, min: 2, max: 6, weight: 5}
+      glow_ink_sac: {item: GLOW_INK_SAC, min: 1, max: 2, weight: 5}
+    # 圣域
+    stellarity:the_hallow:
+      cherry_leaves: {item: CHERRY_LEAVES, min: 2, max: 5, weight: 6}
+      pink_petals: {item: PINK_PETALS, min: 3, max: 6, weight: 6}
+    # 诡异沼泽
+    stellarity:warped_marsh:
+      moss_block: {item: MOSS_BLOCK, min: 3, max: 5, weight: 3}
+      verdant_froglight: {item: VERDANT_FROGLIGHT, min: 1, max: 2, weight: 6}
+    # 虚空群系（Stellarity 特有，大部分虚空钓鱼发生处）
+    stellarity:the_void:
+      end_stone: {item: END_STONE, min: 1, max: 3, weight: 5}
+      ender_pearl: {item: ENDER_PEARL, min: 1, max: 2, weight: 3}
+      chorus_fruit: {item: CHORUS_FRUIT, min: 1, max: 3, weight: 4}
+    # 末地废土
+    stellarity:ender_wastes:
+      end_stone: {item: END_STONE, min: 1, max: 3, weight: 5}
+      ender_pearl: {item: ENDER_PEARL, min: 1, max: 2, weight: 3}
+    # 末地灌木丛
+    stellarity:end_shrubland:
+      chorus_fruit: {item: CHORUS_FRUIT, min: 1, max: 3, weight: 5}
+      stick: {item: STICK, min: 2, max: 4, weight: 3}
+    # 末地荒野
+    stellarity:end_wilds:
+      chorus_plant: {item: CHORUS_PLANT, min: 3, max: 6, weight: 4}
+      ender_eye: {item: ENDER_EYE, min: 1, max: 1, weight: 2}
+    # 巢穴群系
+    stellarity:the_nest:
+      end_stone: {item: END_STONE, min: 2, max: 4, weight: 5}
+      ender_pearl: {item: ENDER_PEARL, min: 1, max: 2, weight: 3}
+    # 龙穴
+    stellarity:dragons_den:
+      end_stone: {item: END_STONE, min: 2, max: 4, weight: 5}
+      ender_pearl: {item: ENDER_PEARL, min: 1, max: 2, weight: 3}
+    # 其他 Stellarity 群系（通用末地特产）
+    stellarity:ashfall_deltas:
+      magma_block: {item: MAGMA_BLOCK, min: 2, max: 4, weight: 5}
+      end_stone: {item: END_STONE, min: 1, max: 3, weight: 3}
+    stellarity:blazing_dunes:
+      glowstone_dust: {item: GLOWSTONE_DUST, min: 2, max: 5, weight: 5}
+      end_stone: {item: END_STONE, min: 1, max: 3, weight: 3}
+    stellarity:frosted_hills:
+      ice: {item: ICE, min: 2, max: 4, weight: 3}
+      snowball: {item: SNOWBALL, min: 3, max: 6, weight: 3}
+    stellarity:frosted_valley:
+      ice: {item: ICE, min: 2, max: 4, weight: 3}
+      snow_block: {item: SNOW_BLOCK, min: 1, max: 3, weight: 3}
+    stellarity:frozen_marsh:
+      moss_block: {item: MOSS_BLOCK, min: 1, max: 3, weight: 3}
+      ice: {item: ICE, min: 1, max: 3, weight: 3}
+    stellarity:frozen_shrubland:
+      snowball: {item: SNOWBALL, min: 2, max: 5, weight: 3}
+      stick: {item: STICK, min: 2, max: 4, weight: 2}
+    stellarity:hallowed_tundra:
+      cherry_leaves: {item: CHERRY_LEAVES, min: 1, max: 3, weight: 3}
+      pink_petals: {item: PINK_PETALS, min: 2, max: 4, weight: 3}
+    stellarity:prismatic_dunes:
+      prismarine: {item: PRISMARINE, min: 2, max: 4, weight: 3}
+      sand: {item: SAND, min: 2, max: 3, weight: 3}
+    stellarity:sculk_growth:
+      sculk: {item: SCULK, min: 1, max: 3, weight: 4}
+      end_stone: {item: END_STONE, min: 1, max: 3, weight: 3}
+
+# 经验球
+xp:
+  enabled: true
+  min-value: 2
+  max-value: 9
+
+# 成就触发
+achievements:
+  void-reels:
+    enabled: true
+    advancement: "stellarity:void_fishing/void_reels"
+    criteria: "cast_fish"
+
+# 合成白名单：允许白名单材质的 EMF 鱼参与合成
+# 背景：EMF 的 item-protection.prevent-crafting: true 会阻止任何带 EMF NBT 的
+# 鱼参与合成（例如钓上来的鹦鹉螺壳「海螺」无法合成潮涌核心）。
+# 本白名单在 HIGHEST 优先级把「全为白名单材质的 EMF 鱼」重新放行，
+# 不影响其它保护（鱼饵、NETHER_STAR 海星→信标、SHULKER_SHELL 黑洞鱼→潜影盒仍被拦截）。
+# 材质名大小写不敏感。
+craft-whitelist:
+  enabled: true
+  materials:
+    - NAUTILUS_SHELL    # 海螺 → 潮涌核心
+    - COD               # 鳕鱼
+    - SALMON            # 鲑鱼
+    - TROPICAL_FISH     # 热带鱼
+    - PUFFERFISH        # 河豚
+    - FEATHER           # 羽毛 → 箭 / 书与笔
+    - INK_SAC           # 墨囊 → 黑色染料
+    - SEA_PICKLE        # 海泡菜 → 黄绿色染料
+    - SUNFLOWER         # 向日葵 → 黄色染料
+    - OXEYE_DAISY       # 滨菊 → 淡灰色染料
+    - KELP              # 海带 → 干海带块
+    - MAGMA_CREAM       # 岩浆膏 → 岩浆块
+    - BLAZE_POWDER      # 烈焰粉 → 岩浆膏
+    - GOLD_NUGGET       # 金粒 → 金锭/金胡萝卜等
+    - END_STONE         # 末地石 → 末地石砖
